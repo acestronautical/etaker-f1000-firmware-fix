@@ -1,0 +1,5 @@
+tuya-mobile==1.2.0
+aiohttp
+tinytuya==1.21.2
+capstone==5.0.7
+pyelftools==0.32

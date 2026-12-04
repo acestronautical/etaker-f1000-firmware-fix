@@ -1,0 +1,49 @@
+{
+  "modelId": "e1mxdh6w",
+  "services": [
+    {
+      "actions": [],
+      "code": "",
+      "description": "",
+      "events": [],
+      "name": "",
+      "properties": [
+        {"abilityId":101,"accessMode":"rw","code":"alt_switch","description":"","extensions":{"scope":""},"name":"行车发电运行开关","typeSpec":{"type":"bool"}},
+        {"abilityId":102,"accessMode":"rw","code":"alt_work_mode","description":"","name":"工作模式","typeSpec":{"type":"enum","range":["ALT_CHG","CHG_CAR_BAT","ACT_CAR_BAT"]}},
+        {"abilityId":103,"accessMode":"rw","code":"alt_chg_power_max","description":"行车充电功率","extensions":{"scope":""},"name":"充电最大功率","typeSpec":{"type":"value","max":500,"min":100,"scale":0,"step":100,"unit":"W"}},
+        {"abilityId":104,"accessMode":"rw","code":"alt_chg_current_max","description":"行车快充电流","extensions":{"scope":""},"name":"最大充电电流","typeSpec":{"type":"value","max":45,"min":10,"scale":0,"step":5,"unit":"A"}},
+        {"abilityId":105,"accessMode":"ro","code":"alt_bat_volt","description":"","extensions":{"iconName":"","scope":"","attribute":"0"},"name":"电压","typeSpec":{"type":"value","max":600,"min":0,"scale":1,"step":1,"unit":"V"}},
+        {"abilityId":106,"accessMode":"ro","code":"alt_bat_power","description":"","extensions":{"scope":""},"name":"功率","typeSpec":{"type":"value","max":1000,"min":-1000,"scale":0,"step":1,"unit":"W"}},
+        {"abilityId":107,"accessMode":"rw","code":"pv_switch","description":"光伏开关","extensions":{"scope":"","trigger":"direct"},"name":"PV口开关","typeSpec":{"type":"bool"}},
+        {"abilityId":108,"accessMode":"rw","code":"pv_work_mode","description":"","extensions":{"scope":"","trigger":"direct"},"name":"工作模式","typeSpec":{"type":"enum","range":["PV_CHG","DC_OUT"]}},
+        {"abilityId":109,"accessMode":"rw","code":"pv_set_out_volt","description":"","extensions":{"scope":"","trigger":"direct"},"name":"PV反向直流输出电压","typeSpec":{"type":"enum","range":["12V","24V","36V","48V"]}},
+        {"abilityId":110,"accessMode":"rw","code":"pv_out_cur_max","description":"","extensions":{"scope":""},"name":"PV反向输出最大电流","typeSpec":{"type":"value","max":20,"min":5,"scale":0,"step":1,"unit":"A"}},
+        {"abilityId":111,"accessMode":"ro","code":"pv_volt","description":"","extensions":{"scope":""},"name":"电压","typeSpec":{"type":"value","max":800,"min":0,"scale":1,"step":1,"unit":"V"}},
+        {"abilityId":112,"accessMode":"ro","code":"pv_power","description":"","extensions":{"scope":""},"name":"功率","typeSpec":{"type":"value","max":1200,"min":-1200,"scale":0,"step":1,"unit":"W"}},
+        {"abilityId":113,"accessMode":"rw","code":"etaker_switch","description":"","extensions":{"scope":""},"name":"移族专用口开关","typeSpec":{"type":"bool"}},
+        {"abilityId":114,"accessMode":"ro","code":"etaker_volt","description":"","extensions":{"scope":""},"name":"电压","typeSpec":{"type":"value","max":600,"min":0,"scale":1,"step":1,"unit":"V"}},
+        {"abilityId":115,"accessMode":"ro","code":"etaker_power","description":"","extensions":{"scope":""},"name":"功率","typeSpec":{"type":"value","max":2200,"min":-2200,"scale":0,"step":1,"unit":"W"}},
+        {"abilityId":116,"accessMode":"rw","code":"dc_swtich","description":"","extensions":{"scope":""},"name":"DC口开关","typeSpec":{"type":"bool"}},
+        {"abilityId":117,"accessMode":"rw","code":"dc_work_mode","description":"","extensions":{"scope":""},"name":"工作模式","typeSpec":{"type":"enum","range":["CHG_POWER","CHG_BAT","DC_OUT"]}},
+        {"abilityId":118,"accessMode":"rw","code":"dc_set_out_volt","description":"","extensions":{"scope":""},"name":"DC输出电压设置","typeSpec":{"type":"enum","range":["12V","24V","36V","48V"]}},
+        {"abilityId":119,"accessMode":"rw","code":"dc_out_cur_max","description":"","extensions":{"scope":""},"name":"直流输出过流保护","typeSpec":{"type":"value","max":40,"min":5,"scale":0,"step":1,"unit":"A"}},
+        {"abilityId":120,"accessMode":"rw","code":"dc_set_chg_volt","description":"","extensions":{"scope":""},"name":"充电池电压","typeSpec":{"type":"value","max":600,"min":120,"scale":1,"step":5,"unit":"V"}},
+        {"abilityId":121,"accessMode":"rw","code":"dc_set_chg_cur","description":"","extensions":{"scope":""},"name":"DC充电池电流","typeSpec":{"type":"value","max":400,"min":30,"scale":1,"step":10,"unit":"A"}},
+        {"abilityId":122,"accessMode":"rw","code":"dc_set_prechg_volt","description":"","extensions":{"scope":""},"name":"DC预充电池电压","typeSpec":{"type":"value","max":600,"min":120,"scale":1,"step":5,"unit":"V"}},
+        {"abilityId":123,"accessMode":"rw","code":"dc_set_prechg_cur","description":"","extensions":{"scope":""},"name":"DC预充电池电流","typeSpec":{"type":"value","max":100,"min":5,"scale":1,"step":5,"unit":"A"}},
+        {"abilityId":124,"accessMode":"rw","code":"dc_chg_power_volt","description":"","extensions":{"iconName":"","scope":"","attribute":"0"},"name":"充户外电源电压","typeSpec":{"type":"enum","range":["24V","48V"]}},
+        {"abilityId":125,"accessMode":"ro","code":"dc_volt","description":"","extensions":{"iconName":"","scope":"","attribute":"0"},"name":"电压","typeSpec":{"type":"value","max":650,"min":0,"scale":1,"step":1,"unit":"V"}},
+        {"abilityId":126,"accessMode":"ro","code":"dc_power","description":"","extensions":{"iconName":"","scope":"","attribute":"0"},"name":"功率","typeSpec":{"type":"value","max":2200,"min":-2200,"scale":0,"step":1,"unit":"W"}},
+        {"abilityId":127,"accessMode":"rw","code":"sys_switch","description":"","extensions":{"iconName":"","scope":"","attribute":"0"},"name":"RUN","typeSpec":{"type":"bool"}},
+        {"abilityId":128,"accessMode":"ro","code":"sys_temp","description":"","extensions":{"scope":""},"name":"系统温度","typeSpec":{"type":"value","max":120,"min":-50,"scale":0,"step":1,"unit":"℃"}},
+        {"abilityId":129,"accessMode":"ro","code":"sys_fan_speed","description":"","extensions":{"scope":""},"name":"风扇转速","typeSpec":{"type":"value","max":100,"min":0,"scale":0,"step":2,"unit":"%"}},
+        {"abilityId":130,"accessMode":"ro","code":"product_model","description":"","extensions":{"scope":""},"name":"型号","typeSpec":{"type":"string","maxlen":255}},
+        {"abilityId":131,"accessMode":"ro","code":"hardware_version","description":"","extensions":{"scope":""},"name":"硬件版本号","typeSpec":{"type":"string","maxlen":255}},
+        {"abilityId":132,"accessMode":"ro","code":"soft_version","description":"","extensions":{"scope":""},"name":"软件版本","typeSpec":{"type":"string","maxlen":255}},
+        {"abilityId":133,"accessMode":"ro","code":"sys_err_code","description":"","extensions":{"scope":""},"name":"故障码","typeSpec":{"type":"string","maxlen":255}},
+        {"abilityId":134,"accessMode":"rw","code":"alternator_check","description":"","name":"行车发电机状态检测","typeSpec":{"type":"bool"}},
+        {"abilityId":135,"accessMode":"rw","code":"car_chging_start_volt","description":"","extensions":{"scope":""},"name":"充电启动电压","typeSpec":{"type":"value","max":280,"min":125,"scale":1,"step":1,"unit":"V"}}
+      ]
+    }
+  ]
+}
