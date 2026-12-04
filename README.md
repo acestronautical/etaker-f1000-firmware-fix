@@ -8,8 +8,8 @@ No need to open the charger. The fix is installed over Wi-Fi from a computer, us
 mechanism ETaker's official updates use.
 
 > **Status:** tested on one F1000 Pro v2 (controller firmware 1.5.3, Wi-Fi module 2.1.0). Charging now
-> resumes on its own after an engine off/on cycle. Resuming on solar alone after the unit sleeps is
-> expected to work but hasn't been confirmed yet. Use at your own risk; see [Risks](#risks).
+> resumes on its own after an engine off/on cycle, and on solar after sleeping overnight.
+> Use at your own risk; see [Risks](#risks).
 
 ## What you need
 
