@@ -56,7 +56,8 @@ mechanism ETaker's official updates use.
    charging.
 
 **Check it worked:** switch the vehicle off until the charger's lights go out, then start it again.
-Charging should resume by itself.
+Charging should resume by itself. After an overnight sleep it should also start charging from solar
+by itself in the morning, with no app toggle or button press.
 
 ### Afterwards
 
