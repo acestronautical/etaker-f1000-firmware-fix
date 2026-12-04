@@ -7,9 +7,15 @@ button, toggle it off/on in the app, or cut its power.
 No need to open the charger. The fix is installed over Wi-Fi from a computer, using the same update
 mechanism ETaker's official updates use.
 
+> [!WARNING]
+> **Don't attempt this unless you have some software experience.** Everything here is very lightly
+> tested (one unit). It's published mainly to document the problem and as building blocks for others.
+> Pushing reverse-engineered, modified firmware to a commercial power-control device can, at a minimum,
+> **brick it**, and at worst **cause it to catch fire**. Seriously, don't do this if you aren't a computer
+> person. It also voids your warranty. You accept all risk.
+
 > **Status:** tested on one F1000 Pro v2 (controller firmware 1.5.3, Wi-Fi module 2.1.0). Charging now
 > resumes on its own after an engine off/on cycle, and on solar after sleeping overnight.
-> Use at your own risk; see [Risks](#risks).
 
 ## What you need
 
@@ -117,10 +123,28 @@ find the bug. That's what `fix_charger.py status` reads.
 
 - The charger's Tuya Wi-Fi module accepts MCU firmware over the local network (Tuya LAN protocol 3.5,
   OTA channel 9). It is authenticated with the device's `local_key`, and the file is signed with an HMAC using its `sec_key`.
-- **The bootloader only installs an image whose build counter (header word `0x3c`) is higher than the
-  installed one.** Images with valid checksums but the same counter are silently rejected. The charger
-  just blinks with charging stopped until it's power-cycled. Official 1.5.3 carries `0x154`; this fix uses
-  `0x157`. Any future image must be higher again.
+- **The bootloader silently rejects images whose build counter isn't higher than the installed one.**
+  This was the most annoying part of the whole project. The 192-byte image header carries two counter
+  words. In ETaker's packages, word `0x14` is the previous build's counter and word `0x3c` is this build's
+  counter, one higher (F1000 1.5.3: `0x153`/`0x154`; F2000 1.2.2: `0x22`/`0x23`). The controller only
+  stores the `0x3c` value. The bootloader (which can't be read without opening the unit) apparently installs
+  the staged image only if that counter is higher than the installed one, as a "newer version" check.
+  Images with perfect checksums but the same counter are rejected with no error: the charger just blinks,
+  with charging stopped, until it's power-cycled. Comparing against the official F2000 image (see below)
+  is what revealed the pattern. This fix uses `0x156`/`0x157`; any later image must go higher again.
+
+### Original firmware images
+
+ETaker's firmware isn't stored in this repo (see [License](#license)), but both images used in the
+research are publicly downloadable. Check the SHA-256 after downloading.
+
+| Image | Source | Size | SHA-256 |
+|---|---|---|---|
+| F1000 Pro MCU 1.5.3 (official) | [Tuya CDN](https://usimagesd1448c85ulz2o4.cdn5th.com/smart/firmware/upgrade/bay1701420970627bgbF/1777547122089335ebcc8.bin) (`fix_charger.py` downloads this automatically) | 109360 | `678ee3c57a9a4f7ffe3fe29d1170f06aad4cb4a7876f58609b2984a5f90b6201` |
+| F2000 MCU 1.2.2 (official) | [FlashDumps archive](https://github.com/openshwprojects/FlashDumps/blob/main/IoT/zOTAz/Tuya/channel-9/173641781608259754526.bin) | 64144 | `742738fc60259e661384d0f91a757cd2c077cefd6145028d6f9a986156f0cadc` |
+
+`tools/diagnostic-d4.bin` is **not** a firmware image. It's only this project's own 1908-byte diagnostic
+routine, compiled from `tools/mcu_diagnostic.c`.
 
 ### Files
 
